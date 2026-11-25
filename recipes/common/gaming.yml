@@ -22,6 +22,17 @@ modules:
       packages:
         - Sunshine
 
+  # punktfunk: https://docs.punktfunk.unom.io/docs/fedora
+  - type: dnf
+    repos:
+      files:
+        - punktfunk.repo
+    install:
+      packages:
+        - punktfunk
+        - punktfunk-web
+        - punktfunk-scripting
+
   - type: default-flatpaks
     configurations:
       - scope: user
@@ -38,6 +49,8 @@ modules:
       enabled:
         - app-dev.lizardbyte.app.Sunshine.service
         - citadel-decky.service
+        - punktfunk-host.service
+        - punktfunk-web.service
 
   - type: script
     snippets:
@@ -52,3 +65,6 @@ modules:
       - firewall-offline-cmd --add-port=48010/tcp
       - firewall-offline-cmd --add-port=47998-48000/udp
       - firewall-offline-cmd --add-port=48002/udp
+
+      # punktfunk
+      - firewall-offline-cmd --add-service=punktfunk-native --add-service=punktfunk-web
