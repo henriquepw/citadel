@@ -4,14 +4,13 @@ modules:
     repos:
       files:
         - https://github.com/terrapkg/subatomic-repos/raw/main/terra.repo
-        - https://brave-browser-rpm-release.s3.brave.com/brave-browser.repo
         - https://repo.librewolf.net/librewolf.repo
       copr:
         - alternateved/keyd
         - fovty/hushmic
         - oguzkarayemis/limusic
+        - imput/helium
       keys:
-        - https://brave-browser-rpm-release.s3.brave.com/brave-core.asc
         - https://repo.librewolf.net/pubkey.gpg
     install:
       packages:
@@ -46,7 +45,7 @@ modules:
         - limusic
 
         # browsers
-        - brave-origin
+        - helium-bin
         - librewolf
 
         # network
