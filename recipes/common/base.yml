@@ -26,7 +26,6 @@ modules:
         - luciole-nightly
         - luciole-nightly-zsh-completion
         - nextcloud-client
-        - nextcloud-client-nautilus
 
         # themes
         - papirus-icon-theme
@@ -61,11 +60,9 @@ modules:
     install:
       install-weak-deps: false
       packages:
-        - nautilus
         - gvfs-smb
         - glycin-thumbnailer
         - gst-thumbnailers
-        - sushi
         - loupe
         - gnome-disk-utility
 
@@ -112,10 +109,6 @@ modules:
         ver=$(curl -fsSL -o /dev/null -w '%{url_effective}' https://github.com/crmne/zapfast/releases/latest
         | sed 's|.*/tag/v||') &&
         dnf install -y "https://github.com/crmne/zapfast/releases/download/v${ver}/zapfast-${ver}-1.x86_64.rpm"
-
-      # luciole: prefer it over nautilus for org.freedesktop.FileManager1 ("show in folder")
-      # both ship a service for the same bus name; overwrite nautilus' generic file so luciole wins
-      - cp /usr/share/dbus-1/services/dev.noctalia.luciole.FileManager1.service /usr/share/dbus-1/services/org.freedesktop.FileManager1.service
 
       # localsend
       - firewall-offline-cmd --add-port=53317/tcp
