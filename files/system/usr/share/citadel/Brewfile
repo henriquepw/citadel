@@ -48,3 +48,7 @@ cask "codex"
 # node
 brew "bun"
 brew "flyctl"
+
+# drift music player deps
+brew "mpv"
+brew "yt-dlp"

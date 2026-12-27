@@ -60,6 +60,7 @@ modules:
       install-weak-deps: false
       packages:
         - gvfs-smb
+        - gvfs-fuse
         - glycin-thumbnailer
         - gst-thumbnailers
         - loupe
