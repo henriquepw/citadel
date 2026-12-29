@@ -110,6 +110,23 @@ modules:
         | sed 's|.*/tag/v||') &&
         dnf install -y "https://github.com/crmne/zapfast/releases/download/v${ver}/zapfast-${ver}-1.x86_64.rpm"
 
+      # drift: music player binary from the latest github release (deps mpv and yt-dlp come from the Brewfile)
+      - |
+        set -euo pipefail
+        ver=$(curl -fsSL -o /dev/null -w '%{url_effective}' https://github.com/drift-hq/drift/releases/latest | sed 's|.*/tag/v||')
+        name="drift-v${ver}-x86_64-unknown-linux-gnu"
+        tmp=$(mktemp -d)
+        curl -fsSL --output-dir "$tmp" --remote-name-all \
+          "https://github.com/drift-hq/drift/releases/download/v${ver}/${name}.tar.gz" \
+          "https://github.com/drift-hq/drift/releases/download/v${ver}/${name}.tar.gz.sha256"
+        (cd "$tmp" && sha256sum -c "${name}.tar.gz.sha256")
+        tar -xzf "$tmp/${name}.tar.gz" -C "$tmp"
+        install -Dm755 "$tmp/${name}/drift" /usr/bin/drift
+        rm -rf "$tmp"
+
       # localsend
       - firewall-offline-cmd --add-port=53317/tcp
       - firewall-offline-cmd --add-port=53317/udp
+
+      # T3 Code remote environment
+      - firewall-offline-cmd --add-port=3773/tcp

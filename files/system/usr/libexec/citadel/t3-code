@@ -1,0 +1,8 @@
+#!/bin/sh
+# Launch the AppImage installed by the t3-code cask (see /usr/share/citadel/Brewfile)
+app="$HOME/Applications/T3 Code.AppImage"
+if [ ! -x "$app" ]; then
+  echo "T3 Code not installed yet: brew bundle --file=/usr/share/citadel/Brewfile" >&2
+  exit 1
+fi
+exec "$app" "$@"

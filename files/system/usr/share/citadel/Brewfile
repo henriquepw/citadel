@@ -44,6 +44,7 @@ brew "docker-compose"
 # ai
 cask "claude-code"
 cask "codex"
+cask "t3-code"
 
 # node
 brew "bun"

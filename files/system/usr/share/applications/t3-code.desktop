@@ -1,0 +1,10 @@
+[Desktop Entry]
+# The cask ships no launcher and the entry the app writes is hidden (NoDisplay)
+Type=Application
+Name=T3 Code
+Comment=GUI for AI code agents
+Exec=/usr/libexec/citadel/t3-code %U
+Icon=t3code
+Terminal=false
+Categories=Development;
+StartupWMClass=com.t3tools.T3Code
