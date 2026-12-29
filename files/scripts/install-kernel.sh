@@ -33,7 +33,7 @@ fi
 dnf5 -y install --enablerepo='copr:copr.fedorainfracloud.org:ublue-os:akmods' \
   /tmp/akmods-rpms/common/v4l2loopback-*.rpm \
   /tmp/akmods-rpms/common/xone-kmod-common-*.rpm \
-  /tmp/akmods-rpms/common/xpadneo-kmod-common-*.rpm \
+  /tmp/akmods-rpms/common/xpadneo-*.rpm \
   /tmp/akmods-rpms/kmods/kmod-v4l2loopback-*.rpm \
   /tmp/akmods-rpms/kmods/kmod-xone-*.rpm \
   /tmp/akmods-rpms/kmods/kmod-xpadneo-*.rpm
